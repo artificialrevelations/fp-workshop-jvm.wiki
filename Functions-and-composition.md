@@ -45,11 +45,10 @@ There is a great controversy about what exactly is Object Oriented Programming. 
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
-Other definitions, consist of essential characteristics that OOP should have:
-- Encapsulation - each object hides its internal state and only it can modify that state
-- Inheritance - in most cases (programming languages) objects are instances of classes, inheritance allows for a reuse of functionality (Code reuse)
-- Polymorphism - or rather subtype polymorphism (subtyping)
-
+Other definitions consist the essential characteristics that OOP should have:
+- Encapsulation - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not.
+- Inheritance - in most OO programming languages objects are instances of classes, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
+- Polymorphism - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
 
 Alan Key who coined the original term says he did not have _Java_, _C++_, _C#_ in mind at all.
 
