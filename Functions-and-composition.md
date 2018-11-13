@@ -41,7 +41,17 @@ Functional Programming is a special kind of Procedural Programming. In Procedura
 
 # How does Functional Programming compare to Object Oriented Programming?
 
-There is a great controversy about what exactly is Object Oriented Programming
+There is a great controversy about what exactly is Object Oriented Programming. If we will look again into wikipedia:
+
+> Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
+
+Other definitions, consist of essential characteristics that OOP should have:
+- Encapsulation - each object hides its internal state and only it can modify that state
+- Inheritance - in most cases (programming languages) objects are instances of classes, inheritance allows for a reuse of functionality (Code reuse)
+- Polymorphism - or rather subtype polymorphism (subtyping)
+
+
+Alan Key who coined the original term says he did not have _Java_, _C++_, _C#_ in mind at all.
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
