@@ -33,6 +33,8 @@ public Integer myFunction(Integer a, Integer b) {
 }
 ```
 
+We will try to answer this question in this workshop.
+
 # How does Functional Programming compare to Procedural Programming?
 
 
