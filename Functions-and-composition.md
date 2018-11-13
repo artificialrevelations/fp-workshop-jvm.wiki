@@ -1,6 +1,46 @@
 # What is Functional Programming?
+
+People often say that there doesn't exist a good definition of Object Oriented Programming, but to be really honest there is a vast number of Functional Programming definitions as well. Let's start with a few quotes.
+
+[Wikipedia](https://en.wikipedia.org/wiki/Functional_programming) says:
+> In computer science, functional programming is a programming paradigm—a style of building the structure and elements of computer programs—that treats computation as the evaluation of mathematical functions and avoids changing-state and mutable data.
+
+My all time favourite [Haskell wiki](https://wiki.haskell.org/Functional_programming) says:
+> Functional programming is a style of programming which models computations as the evaluation of expressions. (...) Functional programming typically avoids using mutable state.
+
+There are also [descriptions](https://opensource.com/article/17/4/introduction-functional-programming) full of feelings for the approach:
+> Depending on whom you ask, functional programming (FP) is either an enlightened approach to programming that should be spread far and wide, or an overly academic approach to programming with few real-world benefits.
+
+There are some very strict definitions, like the one given by [Alexandru Nedelcu](https://alexn.org/blog/2017/10/15/functional-programming.html)
+> Functional Programming (FP) is programming with functions.
+
+There are even comparisons with [art](https://www.business2community.com/brandviews/upwork/functional-programming-what-is-it-and-why-does-it-matter-02131733):
+> Functional programming is the art of composing code with pure functions. It’s about eliminating side effects associated with changing data or state through the use of immutable data structures and constants while controlling the flow of data through functions.
+
+However we may put it, there are few things that are often coming up in all of those definitions:
+- functions
+- no side effects
+- no mutable state
+
+It was not explicitly stated in the definitions above but I would also add **types** and **function composition** to the above list.
+
+The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data. It sounds very impractical if we cannot even do any side effects, how would you even do debugging if we cannot add even a single lousy logging statement?
+
+```java
+public Integer myFunction(Integer a, Integer b) {
+    Log.d("FP_IS_NOT_USEFULL", "a = " + a + ", b = " + b);
+    return a / b;
+}
+```
+
 # How does Functional Programming compare to Procedural Programming?
+
+
+
 # How does Functional Programming compare to Object Oriented Programming?
+
+
+
 # What is Imperative style of programming?
 # What is Declarative style of programming?
 # What is a function? Or maybe what is it not?
