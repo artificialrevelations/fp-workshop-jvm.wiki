@@ -27,7 +27,7 @@ It was not explicitly stated in the definitions above but I would also add **typ
 The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data. It sounds very impractical if we cannot even do any side effects, how would you even do debugging if we cannot add even a single lousy logging statement?
 
 ```java
-public Integer myFunction(Integer a, Integer b) {
+public Integer myFunction(final Integer a, final Integer b) {
     Log.d("FP_IS_NOT_USEFULL", "a = " + a + ", b = " + b);
     return a / b;
 }
@@ -37,11 +37,11 @@ We will try to answer this question in this workshop.
 
 # How does Functional Programming compare to Procedural Programming?
 
-
+Functional Programming is a special kind of Procedural Programming. In Procedural Programming the most distinct feature is the existence of a procedure call. Through the years and different programming languages procedures were called differently: _routines_, _subroutines_, _functions_ etc. but in essence they are just containing a list of steps that the program should take.
 
 # How does Functional Programming compare to Object Oriented Programming?
 
-
+There is a great controversy about what exactly is Object Oriented Programming
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
