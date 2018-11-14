@@ -95,6 +95,7 @@ ifTrue: t ifFalse: f
         ^f value
 ```
 
+So what is the difference? OOP is about modeling the problem domain in terms of objects and messages, FP is about modeling the problem domain in terms of functions and composition.
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
