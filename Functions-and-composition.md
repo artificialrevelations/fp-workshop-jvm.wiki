@@ -39,6 +39,21 @@ We will try to answer this question in this workshop.
 
 Functional Programming is a special kind of Procedural Programming. In Procedural Programming the most distinct feature is the existence of a procedure call. Through the years and different programming languages procedures were called differently: _routines_, _subroutines_, _functions_ etc. but in essence they are just containing a list of steps that the program should take.
 
+```vb
+Sub computeArea(ByVal length As Double, ByVal width As Double)
+    ' Declare local variable.
+    Dim area As Double
+    If length = 0 Or width = 0 Then
+        ' If either argument = 0 then exit Sub immediately.
+        Exit Sub
+    End If
+    ' Calculate area of rectangle.
+    area = length * width
+    ' Print area to Immediate window.
+    Debug.WriteLine(area)
+End Sub
+```
+
 # How does Functional Programming compare to Object Oriented Programming?
 
 There is a great controversy about what exactly is Object Oriented Programming. If we will look again into wikipedia:
