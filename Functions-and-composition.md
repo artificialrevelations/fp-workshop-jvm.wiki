@@ -83,11 +83,18 @@ a < b
 
 The expression `a < b` returns a `True` or `False` object which in turn receives two messages `ifTrue` and `ifFalse`. Depending on which object it is then one of the "branches" will be picked.
 
+Message handling for `True` object:
 ```Smalltalk
-True
-    ifTrue: t ifFalse: f
-            ^t value
+ifTrue: t ifFalse: f
+        ^t value
 ```
+
+Message handling for `False` object:
+```Smalltalk
+ifTrue: t ifFalse: f
+        ^f value
+```
+
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
