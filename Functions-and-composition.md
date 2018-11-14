@@ -19,40 +19,31 @@ There are even comparisons with [art](https://www.business2community.com/brandvi
 
 However we may put it, there are few things that are often coming up in all of those definitions:
 - functions
-- no side effects
+- lack of side effects
 - no mutable state
 
-It was not explicitly stated in the definitions above but I would also add **types** and **function composition** to the above list.
+We all learned math at one point in life so the concept of a function is not cryptic, but what are these so called "side effects"? 
 
-The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data. It sounds very impractical if we cannot even do any side effects, how would you even do debugging if we cannot add even a single lousy logging statement?
+In simple words side effects are all effects that are not primary effects of our functions.
 
 ```java
 public Integer myFunction(final Integer a, final Integer b) {
-    Log.d("FP_IS_NOT_USEFULL", "a = " + a + ", b = " + b);
+    Log.d("A_SIDE_EFFECT", "a = " + a + ", b = " + b);
     return a / b;
 }
 ```
 
+The main effect of the function above should be calculating the result of a division, a side effect is the logging statement we added.
+
+The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data? It sounds very impractical if we cannot even do any side effects! How would we even do simple debugging if we cannot add a single lousy logging statement? 
+
 We will try to answer this question in this workshop.
 
-# How does Functional Programming compare to Procedural Programming?
-
-Functional Programming is a special kind of Procedural Programming. In Procedural Programming the most distinct feature is the existence of a procedure call. Through the years and different programming languages procedures were called differently: _routines_, _subroutines_, _functions_ etc. but in essence they are just containing a list of steps that the program should take.
-
-```vb
-Private Sub foo(ByVal bar As Integer, ByVal baz As Integer)
-    Dim result As Double
-    If bar = 0 Or baz = 0 Then
-        Exit Sub
-    End If
-    result = bar + baz
-    MsgBox("Result: " & CStr(result))
-End Sub
-```
+It was not explicitly stated in any of the definitions but I would also add **function composition** as a major characteristic of the paradigm. I dare to say that "composition" is as crucial as the "function" itself for FP to exist. The power of the approach comes from creating small reusable pieces of code and then combining them to get something more complicated.
 
 # How does Functional Programming compare to Object Oriented Programming?
 
-There is a great controversy about what exactly is Object Oriented Programming. If we will look again into wikipedia:
+There is a lot of controversy about what exactly is Object Oriented Programming. If we will look again into wikipedia:
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
