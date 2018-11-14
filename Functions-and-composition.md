@@ -71,6 +71,16 @@ No subtyping? Darn, how about inheritance?
 
 It was 1966 and Alan Kay was already wary of inheritance. It took us some time to value composition over inheritance in Java.
 
+Is Java an Object Oriented language? If we will use all of the above as a criteria then unfortunately not. What is it then? It's a procedural imperative language that is representative of the "Class" Oriented Programming. People are taught that objects are only instances of certain classes but in truth they are just an abstract term that means a "thing". This "thing" does not have to represent a class.
+
+OOP has a lot in common with FP, a simple example might be how "ifs" are implemented in Smalltalk. As everything is an Object then `True` and `False` are also objects. Conditionals can be implemented as messages passed to objects:
+
+```Smalltalk
+a < b
+  ifTrue: [^'a is less than b']
+  ifFalse: [^'a is greater than or equal to b']
+```
+
 # What is Imperative style of programming?
 # What is Declarative style of programming?
 # What is a function? Or maybe what is it not?
