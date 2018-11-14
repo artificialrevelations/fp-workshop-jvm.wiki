@@ -127,7 +127,12 @@ final List<String> errors =
         .collect(toList());
 ```
 
+The difference is clearly visible. By using the declarative style we get the additional benefit of separation of concerns. 
+
 # What is a function? Or maybe what is it not?
+
+Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. In the primary school we used to draw a table to express the function, later we learned to write functions as elaborate equations like `y = x + 1`. 
+
 # What is referential transparency?
 # What are Pure and Impure functions?
 # What are intentional and non intentional side effects?
