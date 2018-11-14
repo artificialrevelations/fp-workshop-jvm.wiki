@@ -50,7 +50,12 @@ Other definitions consist the essential characteristics that OOP should have:
 - Inheritance - in most OO programming languages objects are instances of classes, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
 - Polymorphism - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
 
-Alan Key who coined the original term says he did not have _Java_, _C++_, _C#_ in mind at all.
+Unfortunately Alan Key who coined the term said:
+> Actually I made up the term "object-oriented", and I can tell you I did not have C++ in mind.
+
+If he did not have _C++_ in mind, he did not have _Java_ or _C#_ either. So what did he mean?
+
+
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
