@@ -81,6 +81,14 @@ a < b
   ifFalse: [^'a is greater than or equal to b']
 ```
 
+The expression `a < b` returns a `True` or `False` object which in turn receives two messages `ifTrue` and `ifFalse`. Depending on which object it is then one of the "branches" will be picked.
+
+```Smalltalk
+True
+    ifTrue: t ifFalse: f
+            ^t value
+```
+
 # What is Imperative style of programming?
 # What is Declarative style of programming?
 # What is a function? Or maybe what is it not?
