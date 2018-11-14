@@ -47,17 +47,29 @@ There is a lot of controversy about what exactly is Object Oriented Programming.
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
-Other definitions consist the essential characteristics that OOP should have:
-- Encapsulation - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not.
-- Inheritance - in most OO programming languages objects are instances of classes, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
-- Polymorphism - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
+Other definitions state that the essential characteristics that OOP should have are:
+- **Encapsulation** - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not.
+- **Inheritance** - in most OO programming languages objects are instances of classes, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
+- **Polymorphism** - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
 
 Unfortunately Alan Key who coined the term said:
 > Actually I made up the term "object-oriented", and I can tell you I did not have C++ in mind.
 
-If he did not have _C++_ in mind, he did not have _Java_ or _C#_ either. So what did he mean?
+If he did not have _C++_ in mind, he did not have _Java_ or _C#_ either. So [what](http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en) did he mean?
 
+To answer this we would have to look at the first implementations of a programming language called Smalltalk. Everything there is an Object, and by saying everything I mean it, messages are also Objects.
 
+> I thought of objects being like biological cells and/or individual computers on a network, only able to communicate with messages (...) I wanted to get rid of data. (...)  I realized that the cell/whole-computer metaphor would get rid of data, and that "<-" would be just another message token
+
+So no data per se, everything is an Object. What about polymorphism?
+
+> The term "polymorphism" was imposed much later (I think by Peter Wegner) and it isn't quite valid, since it really comes from the nomenclature of functions, and I wanted quite a bit more than functions.
+
+No subtyping? Darn, how about inheritance?
+
+> I didn't like the way Simula I or Simula 67 did inheritance (though I thought Nygaard and Dahl were just tremendous thinkers and designers). So I decided to leave out inheritance as a built-in feature until I understood it better.
+
+It was 1966 and Alan Kay was already wary of inheritance. It took us some time to value composition over inheritance in Java.
 
 # What is Imperative style of programming?
 # What is Declarative style of programming?
