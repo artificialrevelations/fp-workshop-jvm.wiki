@@ -97,8 +97,36 @@ ifTrue: t ifFalse: f
 
 So what is the difference? OOP is about modeling the problem domain in terms of objects and messages, FP is about modeling the problem domain in terms of functions and composition.
 
-# What is Imperative style of programming?
-# What is Declarative style of programming?
+# Imperative vs Declarative style of programming
+
+You could say that imperative vs declarative style of programming is like "how" vs "what" style of programming. Imperative style means describing each step of the computation and how the state of the machine should be changed. Declarative style only involves specifying the required results without going into detail how to achieve them.
+
+There is a really nice example by [Mario Fusco](https://twitter.com/mariofusco/status/571999216039542784) that shows the difference.
+
+Imperative:
+```java
+final List<String> errors = new ArrayList<>();
+int errorCount = 0;
+final File file = new File("foo.txt");
+String line = file.readLine();
+while (errorCount < 40 && line != null) {
+    if (line.startsWith("ERROR") {
+        errors.add(line);
+        errorCount++;
+    }
+    line = file.readLine();
+}
+```
+
+Declarative:
+```java
+final List<String> errors =
+    Files.lines(Paths.get("foo.txt"))
+        .filter(line -> line.startsWith("ERROR"))
+        .limit(40)
+        .collect(toList());
+```
+
 # What is a function? Or maybe what is it not?
 # What is referential transparency?
 # What are Pure and Impure functions?
