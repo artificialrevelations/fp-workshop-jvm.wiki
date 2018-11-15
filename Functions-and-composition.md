@@ -129,7 +129,7 @@ final List<String> errors =
 
 The difference is clearly visible. By using the declarative style we get the additional benefit of separation of concerns. 
 
-# What is a function? Or maybe what is it not?
+# What is a function?
 
 Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. If the function is called `f` then this association can be denoted as `y = f(x)`. In more familiar words `x` is the argument (input) of the function, and `y` is the value (output) of the function.
 
@@ -143,6 +143,10 @@ Let's look at an such example association:
 | 4  | 5  |
 
 We quickly learn that we can write it as `y = x + 1`.
+
+Exercise #1
+Create a class that can represent a one argument function from Integer to Integer.
+
 
 
 
