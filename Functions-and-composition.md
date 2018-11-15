@@ -144,14 +144,12 @@ Let's look at an such example association:
 
 We quickly learn that we can write it as `y = x + 1`.
 
-Exercise #1
-Create a class that can represent a one argument function from Integer to Integer.
+**Exercise 1**: Create a class that can represents a one argument function from Integer to Integer.
 
 
 
-
+# What is a Total and a Partial function?
+# What is currying and partial application?
 # What is referential transparency?
 # What are Pure and Impure functions?
 # What are intentional and non intentional side effects?
-# What is a Total and a Partial function?
-# What is currying and partial application?
