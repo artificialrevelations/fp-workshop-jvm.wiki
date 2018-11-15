@@ -133,11 +133,13 @@ The difference is clearly visible. By using the declarative style we get the add
 
 Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. 
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+Let's look at an such example association:
+
+| X  | Y  |
+|:--:|:--:|
+| 1  | 2  |
+| 2  | 3  |
+| 3  | 4  |
 
 In the primary school we used to draw a table to express the function, later we learned to write functions as elaborate equations like `y = x + 1`. 
 
