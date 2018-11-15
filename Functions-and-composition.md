@@ -131,7 +131,15 @@ The difference is clearly visible. By using the declarative style we get the add
 
 # What is a function? Or maybe what is it not?
 
-Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. In the primary school we used to draw a table to express the function, later we learned to write functions as elaborate equations like `y = x + 1`. 
+Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. 
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+In the primary school we used to draw a table to express the function, later we learned to write functions as elaborate equations like `y = x + 1`. 
 
 # What is referential transparency?
 # What are Pure and Impure functions?
