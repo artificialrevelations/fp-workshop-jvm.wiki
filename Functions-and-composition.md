@@ -146,10 +146,39 @@ We quickly learn that we can write it as `y = x + 1`.
 
 **Exercise 1**: Create a class that can represents a one argument function from Integer to Integer.
 
+**Exercise 2**: Create a class that can represent a one argument function from a generic type A to a generic type B.
 
-
-# What is a Total and a Partial function?
-# What is currying and partial application?
 # What is referential transparency?
+A function is called referentially transparent (or referentially opaque) if it can be replaced with its corresponding value (result) without changing the program's behavior.
+
+Is the function `y = x + 1` referentially transparent?
+
+```java
+final Function1<Integer, Integer> function = x -> x + 1;
+```
+
+Yes, this function looks to be referentially transparent. In each place where `function(1)` we can swap it to `2` and there won't be a change in the behaviour of the program.
+
+Is this function referentially transparent?
+
+```java
+final Function1<Integer, Integer> function = x -> {
+    Log.e("FUNCTION!", "value: " + x);
+    return x + 1;
+};
+```
+
+It doesn't look much different then the first one, but unfortunately swapping it for its result would change the behaviour of the program (we won't get the log created).
+
 # What are Pure and Impure functions?
-# What are intentional and non intentional side effects?
+
+A very nice definition of a pure function can be found on [wikipedia](https://en.wikipedia.org/wiki/Pure_function):
+> In computer programming, a pure function is a function that has the following properties:[1][2]
+
+    Its return value is the same for the same arguments (no variation with local static variables, non-local variables, mutable reference arguments or input streams from I/O devices).
+    Its evaluation has no side effects (no mutation of local static variables, non-local variables, mutable reference arguments or I/O streams).
+
+
+# What is currying and partial application?
+
+
