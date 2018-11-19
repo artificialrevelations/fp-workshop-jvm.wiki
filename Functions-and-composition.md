@@ -174,11 +174,21 @@ It doesn't look much different then the first one, but unfortunately swapping it
 
 A very nice definition of a pure function can be found on [wikipedia](https://en.wikipedia.org/wiki/Pure_function):
 > In computer programming, a pure function is a function that has the following properties:[1][2]
+> 
+> 1) Its return value is the same for the same arguments (no variation with local static variables, 
+> non-local variables, mutable reference arguments or input streams from I/O devices).
+>
+> 2) Its evaluation has no side effects (no mutation of local static variables, non-local variables, 
+> mutable reference arguments or I/O streams).
 
-    Its return value is the same for the same arguments (no variation with local static variables, non-local variables, mutable reference arguments or input streams from I/O devices).
-    Its evaluation has no side effects (no mutation of local static variables, non-local variables, mutable reference arguments or I/O streams).
+Is this function pure?
+
+```java
+final Function1<Integer, Integer> function = x -> {
+    Log.e("FUNCTION!", "value: " + x);
+    return x + 1;
+};
+```
 
 
 # What is currying and partial application?
-
-
