@@ -1,11 +1,11 @@
 # What is Functional Programming?
 
-People often say that there doesn't exist a good definition of Object Oriented Programming, but to be really honest there is a vast number of Functional Programming definitions as well. Let's start with a few quotes.
+To answer this question, we need to start with reading a few quotes:
 
 [Wikipedia](https://en.wikipedia.org/wiki/Functional_programming) says:
 > In computer science, functional programming is a programming paradigm—a style of building the structure and elements of computer programs—that treats computation as the evaluation of mathematical functions and avoids changing-state and mutable data.
 
-My all time favourite [Haskell wiki](https://wiki.haskell.org/Functional_programming) says:
+[Haskell wiki](https://wiki.haskell.org/Functional_programming) says:
 > Functional programming is a style of programming which models computations as the evaluation of expressions. (...) Functional programming typically avoids using mutable state.
 
 There are also [descriptions](https://opensource.com/article/17/4/introduction-functional-programming) full of feelings for the approach:
@@ -22,9 +22,37 @@ However we may put it, there are few things that are often coming up in all of t
 - lack of side effects
 - no mutable state
 
-We all learned math at one point in life so the concept of a function is not cryptic, but what are these so called "side effects"? 
+It was not explicitly stated in any of the mentioned definitions but I would also add:
 
-In simple words side effects are all effects that are not primary effects of our functions.
+- function composition
+- referential transparency
+
+It is a major characteristic of the paradigm. I even dare to say that "composition" is as crucial as the "function" itself for Functional Programming to exist. 
+
+Imho the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition).
+
+Let's dissect the particular elements of the definition
+
+#### Functions
+
+We all learned maths at one point in life so the concept of a function is not foreign for any of us. 
+
+*Function* is an association of each element of some set `X` called the *domain* of the function, to a single element of some set `Y` called the *codomain* of the function. Set `X` and `Y` can be the same set. 
+
+If the function is called `f` then this association can be denoted as `y = f(x)`. In more familiar words `x` is the argument (input) of the function, and `y` is the value (output) of the function.
+
+In most cases we can even compare a function to a "black box" where something goes in and something comes out.
+
+#### Side Effects
+
+Using the comparison with the "black box", everything that happens outside of the "box" is a side effect. Functions should have only one observable interaction with the outside world which is returning the value. Side effects can have different forms:
+- modifying a non local variable (in OO if we treat "methods" as "functions" then modifying fields could be considered as a side effects)
+- modifying a static variable or a static field
+- modifying any mutable value that was passed by a reference (example could be list sorting that changes the given list)
+- performing any I/O operation (reading or writing to files, sockets, connecting with databases etc.)
+- calling any other function that has side effects.
+
+The most popular side effect are probably logging statements:
 
 ```java
 public Integer myFunction(final Integer a, final Integer b) {
@@ -33,31 +61,36 @@ public Integer myFunction(final Integer a, final Integer b) {
 }
 ```
 
-The main effect of the function above should be calculating the result of a division, a side effect is the logging statement we added.
+The main issue with the function above is that we cannot guarantee the same effect on each consecutive run. One might argue that the function always logs the same message and performs the same division operation, but it's easy to forget about things that we do not see:
+- logging might silently fail
+- logging might add some additional information except the message (date, process id, ordering number, thread id, etc.)
+- logging mechanism might change (instead of writing to a file it writes directly on the screen or to a socket)
 
-The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data? It sounds very impractical if we cannot even do any side effects! How would we even do simple debugging if we cannot add a single lousy logging statement? 
+Side effects create major problems with understanding and debugging code. Their mere existence requires the knowledge about the context in which the code was run, the history of execution before the code was run, order of execution matters a lot.
 
-We will try to answer this question in this workshop.
+Most bugs in our daily work come from the side effects and our inability to understand the context and history of the execution of the the code we write.
 
-It was not explicitly stated in any of the definitions but I would also add **function composition** as a major characteristic of the paradigm. I dare to say that "composition" is as crucial as the "function" itself for FP to exist. The power of the approach comes from creating small reusable pieces of code and then combining them to get something more complicated.
+The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data? It sounds very impractical if we cannot even do any side effects! How would we even do simple debugging if we cannot add a single lousy logging statement?
+
+The simple answer is to minimise the number of side effects and move them to the edge of the system we are designing (working with). If you will look at the prominent architectural patterns like all the MV* ones or more modern Ports and Adapter or even Clean Architecture, they all strive to move side effects (I/O, Database, UI handling etc) to the edge of the created system.
 
 # How does Functional Programming compare to Object Oriented Programming?
 
-There is a lot of controversy about what exactly is Object Oriented Programming. If we will look again into wikipedia:
+There is a lot of controversy about what exactly Object Oriented Programming is. Let's look again at a [wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming) article:
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
-Other definitions state that the essential characteristics that OOP should have are:
-- **Encapsulation** - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not.
-- **Inheritance** - in most OO programming languages objects are instances of classes, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
+Other definitions state that the essential characteristics that Object Oriented Programming should have are:
+- **Encapsulation** - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not. Please notice that I had to make us of the concept of a "class" to define it.
+- **Inheritance** - in most Object Oriented programming languages *objects* are instances of *classes*, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
 - **Polymorphism** - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
 
 Unfortunately Alan Key who coined the term said:
 > Actually I made up the term "object-oriented", and I can tell you I did not have C++ in mind.
 
-If he did not have _C++_ in mind, he did not have _Java_ or _C#_ either. So [what](http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en) did he mean?
+If he did not have _C++_ in mind, he did not have _Java_ or _C#_ in mind either. So [what](http://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en) did he mean?
 
-To answer this we would have to look at the first implementations of a programming language called Smalltalk. Everything there is an Object, and by saying everything I mean it, messages are also Objects.
+To answer this we would have to look at the first implementations of a programming language called Smalltalk. Everything there is an Object, and by saying everything I mean it, messages ("methods") are also Objects.
 
 > I thought of objects being like biological cells and/or individual computers on a network, only able to communicate with messages (...) I wanted to get rid of data. (...)  I realized that the cell/whole-computer metaphor would get rid of data, and that "<-" would be just another message token
 
@@ -69,11 +102,21 @@ No subtyping? Darn, how about inheritance?
 
 > I didn't like the way Simula I or Simula 67 did inheritance (though I thought Nygaard and Dahl were just tremendous thinkers and designers). So I decided to leave out inheritance as a built-in feature until I understood it better.
 
-It was 1966 and Alan Kay was already wary of inheritance. It took us some time to value composition over inheritance in Java.
+It was 1966 and Alan Kay was already wary of inheritance. It took us some time to get to the same conclusion!
 
-Is Java an Object Oriented language? If we will use all of the above as a criteria then unfortunately not. What is it then? It's a procedural imperative language that is representative of the "Class" Oriented Programming. People are taught that objects are only instances of certain classes but in truth they are just an abstract term that means a "thing". This "thing" does not have to represent a class.
+Is Java an Object Oriented language? If we will use all of the above as a criteria then unfortunately not. What is it then? It's a procedural imperative language that is representative of what I like to call "Class Oriented Programming". People are taught that objects are only instances of certain classes but in truth they are just an abstract term that means a "thing". This "thing" does not have to represent a class.
 
-OOP has a lot in common with FP, a simple example might be how "ifs" are implemented in Smalltalk. As everything is an Object then `True` and `False` are also objects. Conditionals can be implemented as messages passed to objects:
+How about Kotlin then? Although the syntax is much more concise then Java's it is still built on the same premise of classes and their instances.
+
+Please be aware that such definition of the Object Oriented Programming is not mainstream and you were taught at school something much much different.
+
+So how does Object Oriented Programming compare to Functional Programming? If we will use the definition presented by the author of the concept then they do have a lot in common.
+
+A simple example might be how "if" statements (or rather expressions) are implemented in Smalltalk. 
+
+As everything is an Object then `True` and `False` are also objects. Both `True` and `False` do not have to be built in types and there is no need to create any special language constructs like "if" statements to work with them.
+
+Let's look how a simple number comparison looks in Smalltalk:
 
 ```Smalltalk
 a < b
@@ -81,25 +124,31 @@ a < b
   ifFalse: [^'a is greater than or equal to b']
 ```
 
+This short piece of code, shows the beauty of the concept. There are two objects `a` and `b`. We are comparing them. The `<` is not a relational operator like in Java or Kotlin. It is a message, a message that is passed to the object `a`, and `b` is its argument.
+
 The expression `a < b` returns a `True` or `False` object which in turn receives two messages `ifTrue` and `ifFalse`. Depending on which object it is then one of the "branches" will be picked.
 
-Message handling for `True` object:
+Message handling for a `True` object:
 ```Smalltalk
 ifTrue: t ifFalse: f
         ^t value
 ```
 
-Message handling for `False` object:
+Message handling for a `False` object:
 ```Smalltalk
 ifTrue: t ifFalse: f
         ^f value
 ```
 
-So what is the difference? OOP is about modeling the problem domain in terms of objects and messages, FP is about modeling the problem domain in terms of functions and composition.
+We do not need any special statements to create conditional logic.
+
+So is OOP different then FP or not? OOP is about modelling the problem domain in terms of objects and messages, FP is about modelling the problem domain in terms of functions and composition. You can see the same approach of building larger things from smaller elements.
 
 # Imperative vs Declarative style of programming
 
-You could say that imperative vs declarative style of programming is like "how" vs "what" style of programming. Imperative style means describing each step of the computation and how the state of the machine should be changed. Declarative style only involves specifying the required results without going into detail how to achieve them.
+You could say that imperative vs declarative style of programming is like "how" vs "what" style of programming. 
+
+Imperative style means describing each step of the computation and how the state of the machine should be changed. Declarative style only involves specifying the required results without going into detail how to achieve them.
 
 There is a really nice example by [Mario Fusco](https://twitter.com/mariofusco/status/571999216039542784) that shows the difference.
 
@@ -127,7 +176,7 @@ final List<String> errors =
         .collect(toList());
 ```
 
-The difference is clearly visible. By using the declarative style we get the additional benefit of separation of concerns. 
+The difference is clearly visible. Declarative style helps us separate all the concerns of the code into nice clearly visible elements.
 
 # What is a function?
 
