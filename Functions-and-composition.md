@@ -74,6 +74,22 @@ The definition sounds nice and all but how to create a useful program if we cann
 
 The simple answer is to minimise the number of side effects and move them to the edge of the system we are designing (working with). If you will look at the prominent architectural patterns like all the MV* ones or more modern Ports and Adapter or even Clean Architecture, they all strive to move side effects (I/O, Database, UI handling etc) to the edge of the created system.
 
+#### No mutable state
+
+Mutable state is the core characteristic of programming we know nowadays. We are used to creating mutable objects and structures, this is how we are taught to program in school, university or any online course. This is a thing that goes through the decades, first as a necessity, later on as a optimization, now as a habit.
+
+Mutable state is a problematic thing especially connected with side effects. Removing the possibility of mutation solves a lot of issues:
+- with concurrency and multi-threading
+- with keeping the knowledge about the history of the state changes
+- with unintended behaviour (mostly caused by side effects)
+- with incorrect or illegal state 
+
+If the data we are working with is immutable, we don't have to worry about it changing when passed by reference. This makes reasoning about the code much much easier.
+
+#### Composition
+
+
+
 # How does Functional Programming compare to Object Oriented Programming?
 
 There is a lot of controversy about what exactly Object Oriented Programming is. Let's look again at a [wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming) article:
