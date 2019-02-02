@@ -66,13 +66,13 @@ The main issue with the function above is that we cannot guarantee the same effe
 - logging might add some additional information except the message (date, process id, ordering number, thread id, etc.)
 - logging mechanism might change (instead of writing to a file it writes directly on the screen or to a socket)
 
-Side effects create major problems with understanding and debugging code. Their mere existence requires the knowledge about the context in which the code was run, the history of execution before the code was run, order of execution matters a lot.
+Side effects create major problems with understanding and debugging code. Their mere existence requires the knowledge about the context in which the code was run, the history of execution before the code was run, thus order of execution matters a lot.
 
 Most bugs in our daily work come from the side effects and our inability to understand the context and history of the execution of the the code we write.
 
 The definition sounds nice and all but how to create a useful program if we cannot change the state, cannot mutate any data? It sounds very impractical if we cannot even do any side effects! How would we even do simple debugging if we cannot add a single lousy logging statement?
 
-The simple answer is to minimise the number of side effects and move them to the edge of the system we are designing (working with). If you will look at the prominent architectural patterns like all the MV* ones or more modern Ports and Adapter or even Clean Architecture, they all strive to move side effects (I/O, Database, UI handling etc) to the edge of the created system.
+The simple answer is to minimise the number of side effects and move them to the edge of the system that we are designing (working with). If you will look at the prominent architectural patterns like all the MV* ones (MVC, MVP, MVVM) or more modern Ports and Adapter or even Clean Architecture, they all strive to move side effects (I/O, Database, UI handling etc) to the edge of the created system. This is the same thing we want to achieve.
 
 #### No mutable state
 
@@ -88,7 +88,7 @@ If the data we are working with is immutable, we don't have to worry about it ch
 
 #### Composition
 
-
+This is a very important thing in Functional Programming. I am very surprised that it did not surface in any of the quoted definitions.
 
 # How does Functional Programming compare to Object Oriented Programming?
 
