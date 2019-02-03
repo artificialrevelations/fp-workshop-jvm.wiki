@@ -1,4 +1,6 @@
-# What is Functional Programming?
+# Functions and composition
+
+## What is Functional Programming
 
 To answer this question, we need to start with reading a few quotes:
 
@@ -18,6 +20,7 @@ There are even comparisons with [art](https://www.business2community.com/brandvi
 > Functional programming is the art of composing code with pure functions. It’s about eliminating side effects associated with changing data or state through the use of immutable data structures and constants while controlling the flow of data through functions.
 
 However we may put it, there are few things that are often coming up in all of those definitions:
+
 - functions
 - lack of side effects
 - no mutable state
@@ -27,25 +30,26 @@ It was not explicitly stated in any of the mentioned definitions but I would als
 - function composition
 - referential transparency
 
-It is a major characteristic of the paradigm. I even dare to say that "composition" is as crucial as the "function" itself for Functional Programming to exist. 
+It is a major characteristic of the paradigm. I even dare to say that "composition" is as crucial as the "function" itself for Functional Programming to exist.
 
 Imho the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition).
 
-Let's dissect the particular elements of the definition
+Let's dissect the particular elements of the definition.
 
-#### Functions
+### Functions
 
-We all learned maths at one point in life so the concept of a function is not foreign for any of us. 
+We all learned maths at one point in life so the concept of a function is not foreign for any of us.
 
-*Function* is an association of each element of some set `X` called the *domain* of the function, to a single element of some set `Y` called the *codomain* of the function. Set `X` and `Y` can be the same set. 
+*Function* is an association of each element of some set `X` called the *domain* of the function, to a single element of some set `Y` called the *codomain* of the function. Set `X` and `Y` can be the same set.
 
 If the function is called `f` then this association can be denoted as `y = f(x)`. In more familiar words `x` is the argument (input) of the function, and `y` is the value (output) of the function.
 
 In most cases we can even compare a function to a "black box" where something goes in and something comes out.
 
-#### Side Effects
+### Side Effects
 
 Using the comparison with the "black box", everything that happens outside of the "box" is a side effect. Functions should have only one observable interaction with the outside world which is returning the value. Side effects can have different forms:
+
 - modifying a non local variable (in OO if we treat "methods" as "functions" then modifying fields could be considered as a side effects)
 - modifying a static variable or a static field
 - modifying any mutable value that was passed by a reference (example could be list sorting that changes the given list)
@@ -62,6 +66,7 @@ public Integer myFunction(final Integer a, final Integer b) {
 ```
 
 The main issue with the function above is that we cannot guarantee the same effect on each consecutive run. One might argue that the function always logs the same message and performs the same division operation, but it's easy to forget about things that we do not see:
+
 - logging might silently fail
 - logging might add some additional information except the message (date, process id, ordering number, thread id, etc.)
 - logging mechanism might change (instead of writing to a file it writes directly on the screen or to a socket)
@@ -74,29 +79,63 @@ The definition sounds nice and all but how to create a useful program if we cann
 
 The simple answer is to minimise the number of side effects and move them to the edge of the system that we are designing (working with). If you will look at the prominent architectural patterns like all the MV* ones (MVC, MVP, MVVM) or more modern Ports and Adapter or even Clean Architecture, they all strive to move side effects (I/O, Database, UI handling etc) to the edge of the created system. This is the same thing we want to achieve.
 
-#### No mutable state
+### No mutable state
 
 Mutable state is the core characteristic of programming we know nowadays. We are used to creating mutable objects and structures, this is how we are taught to program in school, university or any online course. This is a thing that goes through the decades, first as a necessity, later on as a optimization, now as a habit.
 
 Mutable state is a problematic thing especially connected with side effects. Removing the possibility of mutation solves a lot of issues:
+
 - with concurrency and multi-threading
 - with keeping the knowledge about the history of the state changes
 - with unintended behaviour (mostly caused by side effects)
-- with incorrect or illegal state 
+- with incorrect or illegal state
 
 If the data we are working with is immutable, we don't have to worry about it changing when passed by reference. This makes reasoning about the code much much easier.
 
-#### Composition
+### Composition
 
-This is a very important thing in Functional Programming. I am very surprised that it did not surface in any of the quoted definitions.
+Writing functions allows structuring the code into small reusable pieces, it is also very important to have a reliable way of combining those pieces of code. A way that can be reasoned about.
 
-# How does Functional Programming compare to Object Oriented Programming?
+Mathematics does not differ much from programming here as function composition is an operation that takes two functions `f` and `g` and returns a function `h` that for a value `x` gives results such as `h(x) = g(f(x))`. First the value of `f(x)` is calculated and it is fed to function `g`, the result of this operation is the result of `h`.
+
+Composition as a tool is important due to properties it has:
+
+- composing `f : A -> B` with `g: B -> C` results with `h: A -> C`
+- associativity - composing `f . g . h` gives the same result as composing `f . (g . h)` or `(f . g) . h` (where `.` means composition)
+
+This property of associativity is more and more important nowadays in multithreaded environments, where code is run on different cores in different threads or processes.
+
+### Referential transparency
+
+A function is called referentially transparent (or referentially opaque) if it can be replaced with its corresponding value (result) without changing the program's behavior.
+
+Is the function `y = x + 1` referentially transparent?
+
+```java
+final Function1<Integer, Integer> function = x -> x + 1;
+```
+
+Yes, this function looks to be referentially transparent. In each place where `function(1)` is invoked we can put `2` and there won't be a change in the behaviour of the program.
+
+Is this function referentially transparent?
+
+```java
+final Function1<Integer, Integer> function = x -> {
+    Log.e("FUNCTION!", "value: " + x);
+    return x + 1;
+};
+```
+
+It doesn't look much different then the first one, but unfortunately swapping it for its result would change the behaviour of the program (we won't get the log created). Logs sound harmless but there might be some other part of the code that is expecting those logs to occur, we don't know especially in a sufficiently large appliaction.
+
+## How does Functional Programming compare to Object Oriented Programming
 
 There is a lot of controversy about what exactly Object Oriented Programming is. Let's look again at a [wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming) article:
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
 Other definitions state that the essential characteristics that Object Oriented Programming should have are:
+
 - **Encapsulation** - each object hides its internal state and only it can modify that state, in most cases it is achieved by defining which fields the class (of the object) exposes or not. Please notice that I had to make us of the concept of a "class" to define it.
 - **Inheritance** - in most Object Oriented programming languages *objects* are instances of *classes*, inheritance allows for a reuse of functionality (code reuse). Classes can "inherit" the behaviour from other classes.
 - **Polymorphism** - or rather subtype polymorphism, is about narrowing (restricting) the range of types that some function or method can take as a parameter or return type. Types can be marked as a _subtype_ of a certain class or _supertype_ of a certain class.
@@ -128,7 +167,7 @@ Please be aware that such definition of the Object Oriented Programming is not m
 
 So how does Object Oriented Programming compare to Functional Programming? If we will use the definition presented by the author of the concept then they do have a lot in common.
 
-A simple example might be how "if" statements (or rather expressions) are implemented in Smalltalk. 
+A simple example might be how "if" statements (or rather expressions) are implemented in Smalltalk.
 
 As everything is an Object then `True` and `False` are also objects. Both `True` and `False` do not have to be built in types and there is no need to create any special language constructs like "if" statements to work with them.
 
@@ -145,12 +184,14 @@ This short piece of code, shows the beauty of the concept. There are two objects
 The expression `a < b` returns a `True` or `False` object which in turn receives two messages `ifTrue` and `ifFalse`. Depending on which object it is then one of the "branches" will be picked.
 
 Message handling for a `True` object:
+
 ```Smalltalk
 ifTrue: t ifFalse: f
         ^t value
 ```
 
 Message handling for a `False` object:
+
 ```Smalltalk
 ifTrue: t ifFalse: f
         ^f value
@@ -160,15 +201,16 @@ We do not need any special statements to create conditional logic.
 
 So is OOP different then FP or not? OOP is about modelling the problem domain in terms of objects and messages, FP is about modelling the problem domain in terms of functions and composition. You can see the same approach of building larger things from smaller elements.
 
-# Imperative vs Declarative style of programming
+## Imperative vs Declarative style of programming
 
-You could say that imperative vs declarative style of programming is like "how" vs "what" style of programming. 
+You could say that imperative vs declarative style of programming is like "how" vs "what" style of programming.
 
 Imperative style means describing each step of the computation and how the state of the machine should be changed. Declarative style only involves specifying the required results without going into detail how to achieve them.
 
 There is a really nice example by [Mario Fusco](https://twitter.com/mariofusco/status/571999216039542784) that shows the difference.
 
 Imperative:
+
 ```java
 final List<String> errors = new ArrayList<>();
 int errorCount = 0;
@@ -184,6 +226,7 @@ while (errorCount < 40 && line != null) {
 ```
 
 Declarative:
+
 ```java
 final List<String> errors =
     Files.lines(Paths.get("foo.txt"))
@@ -194,56 +237,41 @@ final List<String> errors =
 
 The difference is clearly visible. Declarative style helps us separate all the concerns of the code into nice clearly visible elements.
 
-# What is a function?
+## Defining a function
 
 Function is an association of each element of some set `X` called the domain of the function, to a single element of some set `Y` called the codomain of the function. Set `X` and `Y` can be the same set. If the function is called `f` then this association can be denoted as `y = f(x)`. In more familiar words `x` is the argument (input) of the function, and `y` is the value (output) of the function.
 
 Let's look at an such example association:
 
-| X  | Y  |
-|:--:|:--:|
-| 1  | 2  |
-| 2  | 3  |
-| 3  | 4  |
-| 4  | 5  |
+|   X   |   Y   |
+| :---: | :---: |
+|   1   |   2   |
+|   2   |   3   |
+|   3   |   4   |
+|   4   |   5   |
 
 We quickly learn that we can write it as `y = x + 1`.
 
-**Exercise 1**: Create a class that can represents a one argument function from Integer to Integer.
+**Exercise** Go to Part 1 Exercise 1 and follow the instructions there.
 
-**Exercise 2**: Create a class that can represent a one argument function from a generic type A to a generic type B.
+The example above is simple, both the domain and codomain of the function is the same set. Representing it in any programming language should be a breeze. What happens if the domain and codomain of the function are different? Everything gets even more tricky if a generic function definition is needed, one that does not need to define the types of its argument or result beforehand. Is repeating the definition of a function for all combination of types the only way to go?
 
-# What is referential transparency?
-A function is called referentially transparent (or referentially opaque) if it can be replaced with its corresponding value (result) without changing the program's behavior.
+**Exercise** Go to Part 1 Exercise 2 and follow the instructions there.
 
-Is the function `y = x + 1` referentially transparent?
+We know have the definition of a one argument function
 
-```java
-final Function1<Integer, Integer> function = x -> x + 1;
-```
 
-Yes, this function looks to be referentially transparent. In each place where `function(1)` we can swap it to `2` and there won't be a change in the behaviour of the program.
+## What is partial application
 
-Is this function referentially transparent?
-
-```java
-final Function1<Integer, Integer> function = x -> {
-    Log.e("FUNCTION!", "value: " + x);
-    return x + 1;
-};
-```
-
-It doesn't look much different then the first one, but unfortunately swapping it for its result would change the behaviour of the program (we won't get the log created).
-
-# What are Pure and Impure functions?
+## What are Pure and Impure functions
 
 A very nice definition of a pure function can be found on [wikipedia](https://en.wikipedia.org/wiki/Pure_function):
 > In computer programming, a pure function is a function that has the following properties:[1][2]
-> 
-> 1) Its return value is the same for the same arguments (no variation with local static variables, 
+>
+> 1) Its return value is the same for the same arguments (no variation with local static variables,
 > non-local variables, mutable reference arguments or input streams from I/O devices).
 >
-> 2) Its evaluation has no side effects (no mutation of local static variables, non-local variables, 
+> 2) Its evaluation has no side effects (no mutation of local static variables, non-local variables,
 > mutable reference arguments or I/O streams).
 
 Is this function pure?
@@ -254,6 +282,3 @@ final Function1<Integer, Integer> function = x -> {
     return x + 1;
 };
 ```
-
-
-# What is currying and partial application?
