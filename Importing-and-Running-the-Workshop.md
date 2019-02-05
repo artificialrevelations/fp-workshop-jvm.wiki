@@ -29,3 +29,10 @@ Apache Netbeans 10 does not come with Gradle support out of the box, a plugin ne
 4. Install Gradle plugin ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/netbeans1.png)
 5. Open Project ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/netbeans2.png)
 6. Run the tests of any of the exercises.
+
+## Importing the workshop in Eclipse IDE (Photon 4.8.0)
+
+1. Eclipse comes with a Gradle support out of the box (at least the version that can be installed through Ubuntu software)
+2. Go to `File > Import > Gradle > Existing Gradle Project` ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/eclipse1.png)
+3. Confirm the defaults in the Grale Import Wizard ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/eclipse2.png)
+4. Run the tests of any of the exercises.
