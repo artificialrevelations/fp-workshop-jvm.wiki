@@ -14,10 +14,18 @@
 ## Importing the workshop in Intelij IDEA (version 2018.3.4)
 
 1. Install Gradle and Kotlin plugins (when installing the IDE or through `File > Settings > Plugins`)
-2. Choose `Import Project`
-![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea1.png)
-3. Select `build.gradle` in the directory that the workshop was cloned to
-![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea2.png)
-4. Confirm the Gradle import (defaults should be fine)
-![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea3.png)
+2. Choose `Import Project` ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea1.png)
+3. Select `build.gradle` in the directory that the workshop was cloned to ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea2.png)
+4. Confirm the Gradle import (defaults should be fine) ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea3.png)
 5. Run the tests of any of the exercises.
+
+## Importing the workshop in Netbeans IDE (version 10.0)
+
+Apache Netbeans 10 does not come with Gradle support out of the box, a plugin needs to be installed.
+
+1. Run Netbeans IDE with JDK by using the `netbeans --jdkhome "your\path\to\jdk\"`
+2. Add Netbeans 8.2 Distribution `http://updates.netbeans.org/netbeans/updates/8.2/uc/final/distribution/catalog.xml.gz`
+3. Add Netbeans 8.2 Plugin Portal `http://plugins.netbeans.org/nbpluginportal/updates/8.2/catalog.xml.gz`
+4. Install Gradle plugin ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/netbeans1.png)
+5. Open Project ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/netbeans2.png)
+6. Run the tests of any of the exercises.
