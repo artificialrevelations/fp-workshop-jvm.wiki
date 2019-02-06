@@ -11,7 +11,9 @@
 2. Go into the workshop directory `cd fp-workshop-jvm`
 3. Run the gradle wrapper to download the appropriate version of Gradle `./gradlew assemble`
 
-## Importing the workshop in Intelij IDEA (version 2018.3.4)
+## Intelij IDEA
+
+Valid for version 2018.3.4
 
 1. Install Gradle and Kotlin plugins (when installing the IDE or through `File > Settings > Plugins`)
 2. Choose `Import Project` ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea1.png)
@@ -19,7 +21,9 @@
 4. Confirm the Gradle import (defaults should be fine) ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/idea3.png)
 5. Run the tests of any of the exercises
 
-## Importing the workshop in Netbeans IDE (version 10.0)
+## Netbeans IDE
+
+Valid for version 10.0
 
 Apache Netbeans 10 does not come with Gradle support out of the box, a plugin needs to be installed.
 
@@ -30,14 +34,16 @@ Apache Netbeans 10 does not come with Gradle support out of the box, a plugin ne
 5. Open Project ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/netbeans2.png)
 6. Run the tests of any of the exercises
 
-## Importing the workshop in Eclipse IDE (Photon 4.8.0)
+## Eclipse IDE
+
+Valid for version Photon 4.8.0
 
 1. Eclipse comes with a Gradle support out of the box (at least the version that can be installed through Ubuntu software)
 2. Go to `File > Import > Gradle > Existing Gradle Project` ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/eclipse1.png)
 3. Confirm the defaults in the Grale Import Wizard ![](https://github.com/ajoz/fp-workshop-jvm/blob/master/wiki/img/importing-and-running/eclipse2.png)
 4. Run the tests of any of the exercises.
 
-## Importing the workshop in Visual Studio Code
+## Visual Studio Code
 
 1. Install Java Extension Pack
 2. Install Language Support for Java (TM) by Red Hat (it installs other handy extensions)
