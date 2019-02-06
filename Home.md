@@ -1,26 +1,23 @@
 ## (Part 1) Functions and composition
 - What is Functional Programming?
-- Comparing Functional Programming with Procedural Programming
 - Comparing Functional Programming with Object Oriented Programming
 - What is Imperative style?
 - What is Declarative style?
 - What is a function? Or maybe what is it not?
 - What is referential transparency? and why is it helpful?
 - What is a Pure and Impure function? and why should we care?
-- A brief look at side effects, what are intentional and nonintentional side effects?
-- What is a Total and Partial function?
-- What is currying and partial application?
+- A brief look at side effects
+- What are intentional and non intentional side effects?
+- What is currying?
+- What is partial application?
 
 ## (Part 2) Higher Order Functions
-- Everything is a Set? Can whole math be built from the concept of a Set in an empty universe?
-- Everything is a function? Can whole math be built from the concept of a Function in an empty universe?
 - Function as a value? Why we have problems with adjusting to this idea?
-- A quick glance at Lambda calculus
 - What are higher order functions? How can we use them effectively?
 - What benefits we get from abstracting simple looping?
 - What issues does Java create when working with higher order functions?
 - Is Kotlin solving anything in this department?
-- Why higher order functions are importantant? (quick look into Haskell)
+- Why higher order functions are important? (quick look into Haskell)
 - Does order of function arguments have a meaning? (point free notation), why OO is messing this up?
 
 ## (Part 3) Algebraic Data Types and expressing optionality
@@ -37,9 +34,9 @@
 - How can ADTs be used to express optionality (for partial functions)?
 - Creating a `Maybe<A>` type
 - Other useful ADTs: `Try`, `Either`
-- Beyond `Maybe`, `Try` and `Either`. basic modeling of the domain with our custom algebras
+- Beyond `Maybe`, `Try` and `Either`. basic modelling of the domain with our custom algebras
 
-## (Part 4) Recursion, Lazyness and Streams
+## (Part 4) Recursion, Laziness and Streams
 - Recursion? Is there something like a "stack safe" recursion?
 - Recursion vs corecursion
 - Tail Call Optimization or Tail Call Elimination (or why Haskell, F#, Scala do not blow the stack)
@@ -54,9 +51,9 @@
 
 ## (Part 5) Functional architecture or putting everything to use (+what issues we may face)
 - How do OO design patterns translate to Functional Programming?
-- Stringly-types vs Strongly-typed (one letter but great difference)
+- Stringly-typed vs Strongly-typed (one letter but great difference)
 - Making illegal state unrepresentable!
 - Designing for errors, keeping them as a part of your domain
 - How to mix pure and impure code?
 - Hexagonal architecture (ports and adapters) and why its natural in FP?
-- Two types of pushing responsibility with types: backward (caller handles inputs) and foreward (caller handles outputs)
+- Two types of pushing responsibility with types: backward (caller handles inputs) and forward (caller handles outputs)
