@@ -1,4 +1,4 @@
-* [Workshop Plan](./Home)
+* [General Information](./General-Information)
 * [Importing and Running](./Importing-and-Running-the-Workshop)
   * [Prerequisites](./Importing-and-Running-the-Workshop#prerequisites)
   * [General instructions](./Importing-and-Running-the-Workshop#general-instructions)
