@@ -1,5 +1,3 @@
-# Functions and composition
-
 ## What is Functional Programming
 
 To answer this question, we need to start with reading a few quotes:
