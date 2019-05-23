@@ -22,6 +22,8 @@ However we may put it, there are few things that are often coming up in all of t
 - functions
 - lack of side effects
 - no mutable state
+- no global state
+- no explicit flow of control
 
 It was not explicitly stated in any of the mentioned definitions but I would also add:
 
@@ -30,7 +32,11 @@ It was not explicitly stated in any of the mentioned definitions but I would als
 
 It is a major characteristic of the paradigm. I even dare to say that "composition" is as crucial as the "function" itself for Functional Programming to exist.
 
-Imho the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition).
+To be really honest it looks like in Functional Programming there are many more things you shouldn't or can't do. I like to quote John Hughes, in his famous publication [Why Functional Programming Matters](https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf) he got exactly to the point:
+
+> Such a catalogue of “advantages” is all very well, but one must not be surprised if outsiders don’t take it too seriously. It says a lot about what functional programming isn’t (it has no assignment, no side effects, no flow of control) but not much about what it is. The functional programmer sounds rather like a medieval monk, denying himself the pleasures of life in the hope that it will make him virtuous. To those more interested in material benefits, these “advantages” are totally unconvincing.
+
+All jokes aside imho the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition). Denying one self the "imperative programming pleasures" just makes some things much easier.
 
 Let's dissect the particular elements of the definition.
 
