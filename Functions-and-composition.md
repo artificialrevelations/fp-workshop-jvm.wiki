@@ -32,17 +32,17 @@ It was not explicitly stated in any of the mentioned definitions but I would als
 
 It is a major characteristic of the paradigm. I even dare to say that "composition" is as crucial as the "function" itself for Functional Programming to exist.
 
-To be really honest it looks like in Functional Programming there are many more things you shouldn't or can't do. I like to quote John Hughes, in his famous publication [Why Functional Programming Matters](https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf) he got exactly to the point:
+To be really honest it looks like in Functional Programming there are many more things you shouldn't or can't do then in "normal" programming. Here I would like to quote John Hughes, in his famous publication [Why Functional Programming Matters](https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf) he got exactly to the point:
 
 > Such a catalogue of “advantages” is all very well, but one must not be surprised if outsiders don’t take it too seriously. It says a lot about what functional programming isn’t (it has no assignment, no side effects, no flow of control) but not much about what it is. The functional programmer sounds rather like a medieval monk, denying himself the pleasures of life in the hope that it will make him virtuous. To those more interested in material benefits, these “advantages” are totally unconvincing.
 
-All jokes aside imho the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition). Denying one self the "imperative programming pleasures" just makes some things much easier.
+All jokes aside, the power of the approach comes from creating small reusable pieces of code (functions) and then combining them to get something more complicated (composition). Denying one self the "imperative programming pleasures" just makes some things much easier (like reasoning, testing, code composition).
 
 Let's dissect the particular elements of the definition.
 
 ### Functions
 
-We all learned maths at one point in life so the concept of a function is not foreign for any of us.
+We all learned maths at one point in life so the concept of a function is not foreign to any of us.
 
 *Function* is an association of each element of some set `X` called the *domain* of the function, to a single element of some set `Y` called the *codomain* of the function. Set `X` and `Y` can be the same set.
 
@@ -134,7 +134,7 @@ It doesn't look much different then the first one, but unfortunately swapping it
 
 ## How does Functional Programming compare to Object Oriented Programming
 
-There is a lot of controversy about what exactly Object Oriented Programming is. Let's look again at a [wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming) article:
+There is a lot of controversy about what exactly Object Oriented Programming is. It is probably as vague and misinterpreted as functional programming is. Let's look again at a [wikipedia](https://en.wikipedia.org/wiki/Object-oriented_programming) article:
 
 > Object-oriented programming (OOP) is a programming paradigm based on the concept of "objects", which may contain data, in the form of fields, often known as attributes; and code, in the form of procedures, often known as methods.
 
@@ -163,7 +163,9 @@ No subtyping? Darn, how about inheritance?
 
 It was 1966 and Alan Kay was already wary of inheritance. It took us some time to get to the same conclusion!
 
-Is Java an Object Oriented language? If we will use all of the above as a criteria then unfortunately not. What is it then? It's a procedural imperative language that is representative of what I like to call "Class Oriented Programming". People are taught that objects are only instances of certain classes but in truth they are just an abstract term that means a "thing". This "thing" does not have to represent a class.
+Is Java an Object Oriented language? If we will use all of the above as a criteria then unfortunately not. What is it then? It's a procedural imperative language that is representative of what I like to call "Class Oriented Programming". 
+
+In school people are taught that objects are only instances of certain classes but in truth they are just an abstract term that means a "thing". This "thing" does not have to represent a class.
 
 How about Kotlin then? Although the syntax is much more concise then Java's it is still built on the same premise of classes and their instances.
 
@@ -171,9 +173,9 @@ Please be aware that such definition of the Object Oriented Programming is not m
 
 So how does Object Oriented Programming compare to Functional Programming? If we will use the definition presented by the author of the concept then they do have a lot in common.
 
-A simple example might be how "if" statements (or rather expressions) are implemented in Smalltalk.
+A simple example might be how "if" statements (or rather expressions) are implemented in Smalltalk. An "if" statement needs a boolean value or an expression that resolves to a boolean. We usually represent a boolean as a type that has only two valid values: `True` and `False`.
 
-As everything is an Object then `True` and `False` are also objects. Both `True` and `False` do not have to be built in types and there is no need to create any special language constructs like "if" statements to work with them.
+As everything in Smalltalk is an Object then `True` and `False` are also objects. Both `True` and `False` do not have to be built-in types (or be a part of some built-in type) and there is no need to create any special language constructs like "if" statements to work with them.
 
 Let's look how a simple number comparison looks in Smalltalk:
 
@@ -201,7 +203,7 @@ ifTrue: t ifFalse: f
         ^f value
 ```
 
-We do not need any special statements to create conditional logic.
+We do not need any special statements to create conditional logic. We could easily get rid of `if-else` syntax and still create programmes.
 
 So is OOP different then FP or not? OOP is about modelling the problem domain in terms of objects and messages, FP is about modelling the problem domain in terms of functions and composition. You can see the same approach of building larger things from smaller elements.
 
@@ -263,7 +265,6 @@ The example above is simple, both the domain and codomain of the function is the
 **Exercise** Go to Part 1 Exercise 2 and follow the instructions there.
 
 We know have the definition of a one argument function
-
 
 ## What is partial application
 
