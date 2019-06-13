@@ -9,7 +9,9 @@
 
 1. Clone the repository `git clone https://github.com/ajoz/fp-workshop-jvm.git`
 2. Go into the workshop directory `cd fp-workshop-jvm`
-3. Run the gradle wrapper to download the appropriate version of Gradle `./gradlew assemble`
+3. Go into the `kotlin` directory if you want to do Kotlin version of the exercises
+4. Go into the `java` directory if you want to do Java version of the exercises
+5. Run the gradle wrapper to download the appropriate version of Gradle `./gradlew assemble`
 
 ## Intelij IDEA
 
